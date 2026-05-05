@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEST_AWAY</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#browse" aria-label="NEST_AWAY home">
+        <span class="brand-mark">N</span>
+        <span>NEST_AWAY</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#browse">Browse</a>
+        <a href="#bookings">My bookings</a>
+        <a href="#host">Host</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="browse">
+        <div class="hero-copy">
+          <p class="eyebrow">Stay simply, earn confidently</p>
+          <h1>NEST_AWAY</h1>
+          <p class="hero-text">
+            Find comfortable spaces with clear pricing, quick booking, and easy tools for
+            guests and property owners.
+          </p>
+        </div>
+      </section>
+
+      <section class="search-band" aria-label="Search properties">
+        <form class="search-form" id="searchForm">
+          <label>
+            Location
+            <input name="location" type="search" placeholder="City, state, country" />
+          </label>
+          <label>
+            Guests
+            <input name="guests" type="number" min="1" placeholder="2" />
+          </label>
+          <label>
+            Max price
+            <input name="maxPrice" type="number" min="1" placeholder="250" />
+          </label>
+          <button type="submit">Search</button>
+        </form>
+      </section>
+
+      <section class="section-shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Available stays</p>
+            <h2>Browse properties</h2>
+          </div>
+          <button class="secondary-btn" id="refreshProperties" type="button">Refresh</button>
+        </div>
+        <div class="property-grid" id="propertyGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="section-shell booking-layout">
+        <div>
+          <p class="eyebrow">Book without confusion</p>
+          <h2>Reserve a stay</h2>
+          <p class="muted">
+            Choose dates and guest count. NEST_AWAY calculates the total on the server and
+            blocks double bookings for the same dates.
+          </p>
+        </div>
+
+        <form class="panel-form" id="bookingForm">
+          <label>
+            Property
+            <select name="propertyId" id="propertySelect" required></select>
+          </label>
+          <div class="split-fields">
+            <label>
+              Check-in
+              <input name="checkIn" type="date" required />
+            </label>
+            <label>
+              Check-out
+              <input name="checkOut" type="date" required />
+            </label>
+          </div>
+          <label>
+            Guests
+            <input name="guests" type="number" min="1" value="1" required />
+          </label>
+          <div class="split-fields">
+            <label>
+              Name
+              <input name="guestName" type="text" placeholder="Your name" required />
+            </label>
+            <label>
+              Email
+              <input name="guestEmail" type="email" placeholder="you@example.com" required />
+            </label>
+          </div>
+          <label>
+            Phone
+            <input name="guestPhone" type="tel" placeholder="Optional" />
+          </label>
+          <button type="submit">Confirm booking</button>
+          <p class="form-message" id="bookingMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section class="section-shell booking-layout" id="bookings">
+        <div>
+          <p class="eyebrow">Manage plans</p>
+          <h2>My bookings</h2>
+          <p class="muted">Enter your email to review confirmed trips and cancel if needed.</p>
+        </div>
+
+        <div class="panel-form">
+          <form class="inline-form" id="lookupForm">
+            <label>
+              Email
+              <input name="email" type="email" placeholder="you@example.com" required />
+            </label>
+            <button type="submit">Find</button>
+          </form>
+          <div class="booking-list" id="bookingList" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section-shell booking-layout" id="host">
+        <div>
+          <p class="eyebrow">Earn from your space</p>
+          <h2>List a property</h2>
+          <p class="muted">
+            Owners can add spaces with price, fees, capacity, and photos for guests to book.
+          </p>
+        </div>
+
+        <form class="panel-form" id="hostForm">
+          <div class="split-fields">
+            <label>
+              Owner name
+              <input name="ownerName" type="text" required />
+            </label>
+            <label>
+              Owner email
+              <input name="ownerEmail" type="email" required />
+            </label>
+          </div>
+          <label>
+            Owner phone
+            <input name="ownerPhone" type="tel" />
+          </label>
+          <label>
+            Property title
+            <input name="title" type="text" placeholder="Sunny studio near downtown" required />
+          </label>
+          <label>
+            Description
+            <textarea name="description" rows="3" placeholder="What makes this stay comfortable?"></textarea>
+          </label>
+          <div class="split-fields">
+            <label>
+              City
+              <input name="city" type="text" required />
+            </label>
+            <label>
+              State
+              <input name="state" type="text" required />
+            </label>
+          </div>
+          <div class="split-fields">
+            <label>
+              Country
+              <input name="country" type="text" required />
+            </label>
+            <label>
+              Address
+              <input name="address" type="text" />
+            </label>
+          </div>
+          <div class="split-fields">
+            <label>
+              Price per night
+              <input name="pricePerNight" type="number" min="1" required />
+            </label>
+            <label>
+              Cleaning fee
+              <input name="cleaningFee" type="number" min="0" value="0" />
+            </label>
+          </div>
+          <div class="split-fields">
+            <label>
+              Max guests
+              <input name="maxGuests" type="number" min="1" required />
+            </label>
+            <label>
+              Bedrooms
+              <input name="bedrooms" type="number" min="1" value="1" />
+            </label>
+          </div>
+          <div class="split-fields">
+            <label>
+              Bathrooms
+              <input name="bathrooms" type="number" min="1" value="1" />
+            </label>
+            <label>
+              Image URL
+              <input name="imageUrl" type="url" placeholder="https://..." />
+            </label>
+          </div>
+          <button type="submit">Publish property</button>
+          <p class="form-message" id="hostMessage" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>NEST_AWAY keeps stays simple for guests and income simple for owners.</p>
+    </footer>
+
+    <template id="propertyCardTemplate">
+      <article class="property-card">
+        <img alt="" />
+        <div class="property-body">
+          <div class="property-title-row">
+            <h3></h3>
+            <strong></strong>
+          </div>
+          <p class="location"></p>
+          <p class="description"></p>
+          <div class="property-facts"></div>
+          <button type="button" class="choose-btn">Choose stay</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
